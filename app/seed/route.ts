@@ -4,7 +4,7 @@ import { invoices, customers, revenue, users } from '../lib/placeholder-data';
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 
 async function seedUsers() {
-  const { default: bcrypt } = await import('bcrypt');
+  const { default: bcrypt } = await import('bcryptjs');
 
   await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
   await sql`
